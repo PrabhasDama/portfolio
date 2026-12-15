@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, Spline_Sans_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/navigation/site-header";
 import { profile } from "@/data/profile";
 import { siteUrl, absoluteUrl } from "@/lib/site";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({
+// Archivo's width axis carries the display type: the name settles into its width on load.
+const sans = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  axes: ["wdth"],
   variable: "--font-sans",
 });
-const mono = IBM_Plex_Mono({
+// Monospace is reserved for real program output inside the live demos.
+const mono = Spline_Sans_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-mono",
 });
 
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 export const viewport: Viewport = {
-  themeColor: "#0b0c0b",
-  colorScheme: "dark",
+  themeColor: "#f1f2f3",
+  colorScheme: "light",
 };
 
 export default function RootLayout({

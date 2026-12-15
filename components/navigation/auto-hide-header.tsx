@@ -37,7 +37,12 @@ export function AutoHideHeader({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <header ref={header} className="site-header">
+    <header
+      ref={header}
+      className="site-header"
+      // Named so page transitions leave it in place while the content changes.
+      style={{ viewTransitionName: "site-header" }}
+    >
       {children}
     </header>
   );

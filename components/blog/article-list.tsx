@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { type Article } from "@/lib/articles";
+import { formatArticleDate, type Article } from "@/lib/articles";
 
 export function ArticleList({ articles }: { articles: Article[] }) {
   return (
@@ -7,17 +7,17 @@ export function ArticleList({ articles }: { articles: Article[] }) {
       {articles.map((article) => (
         <li key={article.slug}>
           <Link href={`/blog/${article.slug}/`}>
-            <time className="row-meta" dateTime={article.date}>
-              {article.date}
+            <time className="row-date" dateTime={article.date}>
+              {formatArticleDate(article.date)}
             </time>
             <span className="row-title">{article.title}</span>
             <span className="row-desc">
               {article.description}
               {article.status === "draft" && (
-                <em className="draft-label"> Draft, local only.</em>
+                <em className="draft-label"> Draft, only visible locally.</em>
               )}
             </span>
-            <span className="row-meta">{article.readingMinutes} min</span>
+            <span className="row-time">{article.readingMinutes} min read</span>
           </Link>
         </li>
       ))}
@@ -26,5 +26,9 @@ export function ArticleList({ articles }: { articles: Article[] }) {
 }
 
 export function WritingEmptyState() {
-  return <p className="empty">Nothing published yet.</p>;
+  return (
+    <p className="empty">
+      Nothing published yet. The first post will cover how CalTrack is built.
+    </p>
+  );
 }

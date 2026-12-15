@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/ui/page-transition";
 import { Intro } from "@/components/sections/intro";
 import { SelectedWork } from "@/components/sections/selected-work";
 import { Writing } from "@/components/sections/writing";
@@ -8,14 +9,16 @@ import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
   return (
-    <main id="main" className="page">
-      <Intro />
-      <SelectedWork />
-      <Writing />
-      <About />
-      <Experience />
-      <Contact />
-      <Footer />
-    </main>
+    <PageTransition>
+      <main id="main" className="page">
+        <Intro />
+        <SelectedWork />
+        <Writing />
+        <About />
+        <Experience />
+        <Contact />
+        <Footer />
+      </main>
+    </PageTransition>
   );
 }

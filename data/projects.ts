@@ -73,7 +73,7 @@ export const projects: Project[] = [
       "Playwright",
     ],
     links: { live: null, source: null },
-    visibility: "private repo · runs locally",
+    visibility: "Private repo, runs locally",
     images: [],
     status: "case-study",
     sections: [

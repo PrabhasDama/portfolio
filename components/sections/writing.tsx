@@ -1,22 +1,30 @@
-import Link from "next/link";
 import { Section } from "@/components/ui/primitives";
-import { ArticleList, WritingEmptyState } from "@/components/blog/article-list";
-import { getArticles } from "@/lib/articles";
+import { WritingEmptyState } from "@/components/blog/article-list";
+import {
+  ArticleReader,
+  type ReaderArticle,
+} from "@/components/blog/article-reader";
+import { formatArticleDate, getArticles, renderArticle } from "@/lib/articles";
 
+/** Articles open in place on the homepage; nothing here navigates away. */
 export function Writing() {
-  const articles = getArticles().slice(0, 3);
+  const articles: ReaderArticle[] = getArticles().map((article) => ({
+    slug: article.slug,
+    title: article.title,
+    description: article.description,
+    date: article.date,
+    dateLabel: formatArticleDate(article.date),
+    readingMinutes: article.readingMinutes,
+    draft: article.status === "draft",
+    html: renderArticle(article.content),
+  }));
   return (
-    <Section id="writing" label="Writing">
+    <Section id="writing" title="Writing">
       {articles.length ? (
-        <ArticleList articles={articles} />
+        <ArticleReader articles={articles} />
       ) : (
         <WritingEmptyState />
       )}
-      <p className="more-link">
-        <Link href="/blog/">
-          All writing <span className="arrow">→</span>
-        </Link>
-      </p>
     </Section>
   );
 }

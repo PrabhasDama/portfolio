@@ -415,7 +415,7 @@ export function SentinelSim() {
   return (
     <div className="graph sim" ref={panel}>
       <div className="graph-bar">
-        <span>sentinel / signal engine · synthetic replay</span>
+        <span>Sentinel signal engine, synthetic replay</span>
         <span className="graph-status">
           {!reduced && (
             <button
@@ -424,7 +424,7 @@ export function SentinelSim() {
               onClick={() => setPaused((p) => !p)}
               aria-pressed={paused}
             >
-              {paused ? "▶ resume" : "❚❚ pause"}
+              {paused ? "Resume" : "Pause"}
             </button>
           )}
           <button
@@ -432,7 +432,7 @@ export function SentinelSim() {
             className="sim-control"
             onClick={() => fresh(reduced)}
           >
-            ↻ new contract
+            New contract
           </button>
         </span>
       </div>
@@ -473,15 +473,18 @@ export function SentinelSim() {
               </li>
             ))}
           </ul>
-          {decision && (
-            <div
-              className={`sim-decision is-${decision.kind}`}
-              aria-live="polite"
-            >
-              <b>{decision.label}</b>
-              <span>{decision.sub}</span>
-            </div>
-          )}
+          {/* The live region stays mounted; the inner card remounts so a lock stamps in. */}
+          <div aria-live="polite">
+            {decision && (
+              <div
+                key={`${c!.id}-${decision.kind}`}
+                className={`sim-decision is-${decision.kind}`}
+              >
+                <b>{decision.label}</b>
+                <span>{decision.sub}</span>
+              </div>
+            )}
+          </div>
         </div>
       </div>
       <ol className="graph-log sim-log">

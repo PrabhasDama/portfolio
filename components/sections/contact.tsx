@@ -3,10 +3,9 @@ import { profile } from "@/data/profile";
 
 export function Contact() {
   return (
-    <Section id="contact" label="Contact">
+    <Section id="contact" title="Contact">
       <a className="contact-email" href={`mailto:${profile.links.email}`}>
         {profile.links.email}
-        <span className="arrow">↗</span>
       </a>
       <p className="contact-small">
         Email is best. I’m also on{" "}

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
+import { glideTo } from "@/lib/smooth-scroll";
 
 /**
  * Links home, but on the homepage itself it glides back to the top instead of
- * re-navigating. The glide comes from `scroll-behavior` in globals.css, so
- * reduced-motion visitors jump instead.
+ * re-navigating, with no router round trip. Reduced-motion visitors jump.
  */
 export function HomeLink({
   className,
@@ -27,8 +27,9 @@ export function HomeLink({
       event.altKey;
     if (pathname !== "/" || modified) return;
     event.preventDefault();
-    window.scrollTo({ top: 0 });
-    if (window.location.hash) window.history.replaceState(null, "", "/");
+    glideTo(0);
+    if (window.location.hash)
+      window.history.replaceState(window.history.state, "", "/");
   };
 
   return (

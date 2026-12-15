@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type KeyboardEvent } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import { SystemGraph } from "@/components/graph/system-graph";
 import { SentinelSim } from "@/components/graph/sentinel-sim";
 
@@ -27,7 +33,7 @@ const visuals: Record<
   caltrack: {
     render: () => <SystemGraph />,
     caption:
-      "A toy model of how CalTrack’s modules depend on each other. Change one and only what reads from it recomputes, in topological order, each module once and only after all its inputs settle. The dashed feedback edge waits for the next weekly tick instead of looping.",
+      "A toy model of how CalTrack’s modules depend on each other. Change one and only what reads from it recomputes, in dependency order, each module once and only after all its inputs settle. The dashed feedback edge waits for the next weekly tick instead of looping.",
   },
 };
 
@@ -35,8 +41,20 @@ const visuals: Record<
 export function ProjectSwitcher({ items }: { items: SwitcherItem[] }) {
   const [active, setActive] = useState(items[0].slug);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [bar, setBar] = useState<{ x: number; w: number } | null>(null);
   const current = items.find((item) => item.slug === active)!;
   const visual = visuals[current.slug];
+
+  // The ink underline slides to the selected tab.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = tabs.current[items.findIndex((i) => i.slug === active)];
+      if (el) setBar({ x: el.offsetLeft, w: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active, items]);
 
   const onKey = (event: KeyboardEvent, index: number) => {
     const delta =
@@ -66,10 +84,17 @@ export function ProjectSwitcher({ items }: { items: SwitcherItem[] }) {
             onClick={() => setActive(item.slug)}
             onKeyDown={(event) => onKey(event, index)}
           >
-            <span className="switcher-name">{item.slug}/</span>
-            <span className="switcher-cat">{item.category?.toLowerCase()}</span>
+            <span className="switcher-name">{item.name}</span>
+            <span className="switcher-cat">{item.category}</span>
           </button>
         ))}
+        {bar && (
+          <span
+            className="switcher-bar"
+            aria-hidden="true"
+            style={{ "--x": `${bar.x}px`, "--w": `${bar.w}px` } as CSSProperties}
+          />
+        )}
       </div>
       <div
         className="switcher-panel"
@@ -77,33 +102,31 @@ export function ProjectSwitcher({ items }: { items: SwitcherItem[] }) {
         id={`panel-${current.slug}`}
         aria-labelledby={`tab-${current.slug}`}
       >
-        <div className="switcher-head">
-          <p>
-            <b>{current.name}.</b> {current.shortDescription}
-          </p>
-          <p className="switcher-links">
-            <Link href={`/projects/${current.slug}/`}>
-              case study <span className="arrow">→</span>
-            </Link>
-            {current.live && (
-              <a href={current.live} target="_blank" rel="noreferrer">
-                live <span className="arrow">↗</span>
-              </a>
-            )}
-            {current.source && (
-              <a href={current.source} target="_blank" rel="noreferrer">
-                source <span className="arrow">↗</span>
-              </a>
-            )}
-            {current.visibility && (
-              <span className="switcher-note">{current.visibility}</span>
-            )}
-          </p>
+        <div key={current.slug} className="switcher-swap">
+          <div className="switcher-head">
+            <p>{current.shortDescription}</p>
+            <p className="switcher-links">
+              <Link href={`/projects/${current.slug}/`}>Case study</Link>
+              {current.live && (
+                <a href={current.live} target="_blank" rel="noreferrer">
+                  Live app
+                </a>
+              )}
+              {current.source && (
+                <a href={current.source} target="_blank" rel="noreferrer">
+                  Source
+                </a>
+              )}
+              {current.visibility && (
+                <span className="quiet">{current.visibility}</span>
+              )}
+            </p>
+          </div>
+          <figure className="switcher-visual">
+            {visual.render()}
+            <figcaption>{visual.caption}</figcaption>
+          </figure>
         </div>
-        <figure key={current.slug} className="switcher-visual">
-          {visual.render()}
-          <figcaption>{visual.caption}</figcaption>
-        </figure>
       </div>
     </div>
   );

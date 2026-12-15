@@ -6,7 +6,7 @@ export function Experience() {
   const published = experiences.filter((experience) => !experience.placeholder);
   if (!published.length) return null;
   return (
-    <Section id="experience" label="Experience">
+    <Section id="experience" title="Experience">
       <ol className="experience-list">
         {published.map((experience) => (
           <li key={experience.id}>
