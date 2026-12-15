@@ -287,7 +287,7 @@ function edgePath(edge: Edge, layout: Layout) {
   return `M${sx},${sy} Q${qx.toFixed(1)},${qy.toFixed(1)} ${ex},${ey}`;
 }
 
-export function SystemGraph({ label = "caltrack / dependency graph" }) {
+export function SystemGraph({ label = "CalTrack module graph" }) {
   const [run, setRun] = useState<Run | null>(null);
   const [step, setStep] = useState(0);
   const [demo, setDemo] = useState(true);
@@ -448,13 +448,16 @@ export function SystemGraph({ label = "caltrack / dependency graph" }) {
             onKeyDown={(event) => onKey(event, id)}
           >
             <rect width={layout.w} height={layout.h} rx="3" />
-            {state === "hot" || state === "source" ? (
+            {/* A highlighter stroke swipes across each module as it recomputes. */}
+            {state === "hot" || state === "fresh" ? (
               <rect
-                key={`${run?.id}-${state}`}
-                className="node-flash"
-                width={layout.w}
-                height={layout.h}
-                rx="3"
+                key={`${run!.id}-hl`}
+                className="node-hl"
+                x="6"
+                y="7"
+                width={layout.w - 12}
+                height={layout.h - 14}
+                rx="2"
               />
             ) : null}
             <text x="12" y={layout.h / 2 - 3} className="node-label">
@@ -501,10 +504,10 @@ export function SystemGraph({ label = "caltrack / dependency graph" }) {
         <span className="graph-status">
           {demo && !reduced ? (
             <>
-              <i aria-hidden="true" /> demo · click any node
+              <i aria-hidden="true" /> Playing a demo. Click a module to take over.
             </>
           ) : (
-            "click any node to change it"
+            "Click a module to change it"
           )}
         </span>
       </div>

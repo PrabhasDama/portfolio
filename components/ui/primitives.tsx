@@ -1,25 +1,34 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
-/** A page section headed by a path-style label and a hairline rule. */
+/**
+ * A page section with its title in a sticky left margin. Beside the title runs
+ * a margin rule that fills with ink as the section scrolls past (CSS only).
+ */
 export function Section({
   id,
-  label,
+  title,
   children,
   className = "",
 }: {
   id?: string;
-  label: string;
+  title: string;
   children: ReactNode;
   className?: string;
 }) {
+  const headingId = id ? `${id}-title` : undefined;
   return (
-    <section id={id} className={`section ${className}`} aria-label={label}>
-      <h2 className="section-label">
-        <span aria-hidden="true">/</span>
-        {label.toLowerCase()}
-      </h2>
-      {children}
+    <section
+      id={id}
+      className={`section ${className}`}
+      aria-labelledby={headingId}
+    >
+      <div className="rail">
+        <h2 id={headingId} className="rail-title">
+          {title}
+        </h2>
+      </div>
+      <div className="section-body">{children}</div>
     </section>
   );
 }
@@ -46,21 +55,11 @@ export function OutLink({
   );
 }
 
-/** A file-path style breadcrumb, e.g. ~/work/caltrack. Pass [label, href] pairs; the last is the current page. */
-export function PathCrumb({ parts }: { parts: [string, string][] }) {
+/** A quiet link back to the parent listing, shown above inner-page titles. */
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <p className="kicker path-crumb">
-      <Link href="/">~</Link>
-      {parts.map(([label, href], index) => (
-        <span key={href}>
-          /
-          {index === parts.length - 1 ? (
-            <span aria-current="page">{label}</span>
-          ) : (
-            <Link href={href}>{label}</Link>
-          )}
-        </span>
-      ))}
+    <p className="back-link">
+      <Link href={href}>{children}</Link>
     </p>
   );
 }

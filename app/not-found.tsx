@@ -1,19 +1,21 @@
+import { PageTransition } from "@/components/ui/page-transition";
 import Link from "next/link";
-import { PathCrumb } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
-    <main id="main" className="page">
-      <header className="page-header">
-        <PathCrumb parts={[["404", "/404/"]]} />
-        <h1>Nothing at this address</h1>
-        <p>
-          It may have moved, or I haven’t made it yet.{" "}
-          <Link href="/">
-            Go to the homepage <span className="arrow">→</span>
-          </Link>
-        </p>
-      </header>
-    </main>
+    <PageTransition>
+      <main id="main" className="page">
+        <header className="page-header not-found">
+          <p className="not-found-code" aria-hidden="true">
+            404
+          </p>
+          <h1>Nothing at this address</h1>
+          <p className="page-lede">
+            It may have moved, or I haven’t made it yet.{" "}
+            <Link href="/">Go to the homepage</Link>.
+          </p>
+        </header>
+      </main>
+    </PageTransition>
   );
 }

@@ -1,10 +1,10 @@
+import { TopLink } from "@/components/navigation/section-link";
+
 export function Footer() {
   return (
     <footer className="footer">
       <p>© {new Date().getFullYear()} Prabhas Dama</p>
-      <a href="#main">
-        top <span className="arrow arrow-up">↑</span>
-      </a>
+      <TopLink>Back to top</TopLink>
     </footer>
   );
 }

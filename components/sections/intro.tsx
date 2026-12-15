@@ -1,6 +1,7 @@
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { OutLink } from "@/components/ui/primitives";
+import { SettlingName } from "@/components/ui/settling-name";
 import { ProjectSwitcher } from "@/components/sections/project-switcher";
 
 export function Intro() {
@@ -13,48 +14,40 @@ export function Intro() {
     source: project.links.source,
     visibility: project.visibility,
   }));
+  const [first, ...rest] = profile.name.split(" ");
   return (
     <section className="intro" aria-labelledby="intro-title">
-      <div className="intro-copy">
-        <p className="kicker">
-          software engineer · cs @ csulb · long beach, ca
+      <SettlingName id="intro-title" lines={[first, rest.join(" ")]} />
+      <div className="intro-row">
+        <p className="intro-where">
+          Computer science student at Cal State Long Beach
         </p>
-        <h1 id="intro-title">
-          Prabhas Dama
-          <span className="caret" aria-hidden="true" />
-        </h1>
-        <p className="intro-lede">
-          I build software that has to stay correct while things change
-          underneath it: a Bitcoin research terminal that would rather say “sit
-          out” than guess, and a nutrition app where one edit has to ripple
-          through the whole week.
-        </p>
-        <ul className="intro-links">
-          <li>
-            <OutLink href={profile.links.github}>
-              github <span className="arrow">↗</span>
-            </OutLink>
-          </li>
-          <li>
-            <OutLink href={profile.links.linkedin}>
-              linkedin <span className="arrow">↗</span>
-            </OutLink>
-          </li>
-          <li>
-            <a href={`mailto:${profile.links.email}`}>
-              email <span className="arrow">↗</span>
-            </a>
-          </li>
-          {profile.links.resume && (
+        <div className="intro-copy">
+          <p className="intro-lede">
+            I build software that has to stay correct while things change
+            underneath it: a Bitcoin research terminal that would rather sit
+            out than guess, and a nutrition app where one edit has to ripple
+            through the whole week.
+          </p>
+          <ul className="intro-links">
             <li>
-              <OutLink href={profile.links.resume}>
-                résumé <span className="arrow">↗</span>
-              </OutLink>
+              <OutLink href={profile.links.github}>GitHub</OutLink>
             </li>
-          )}
-        </ul>
+            <li>
+              <OutLink href={profile.links.linkedin}>LinkedIn</OutLink>
+            </li>
+            <li>
+              <a href={`mailto:${profile.links.email}`}>{profile.links.email}</a>
+            </li>
+            {profile.links.resume && (
+              <li>
+                <OutLink href={profile.links.resume}>Résumé</OutLink>
+              </li>
+            )}
+          </ul>
+        </div>
       </div>
-      <div className="intro-graph">
+      <div className="intro-instrument">
         <ProjectSwitcher items={items} />
       </div>
     </section>
